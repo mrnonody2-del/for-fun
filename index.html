@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bolod Detector + Fake Call</title>
+<style>
+* {margin:0; padding:0; box-sizing:border-box;}
+body {font-family: system-ui, Arial; background:black; color:white; text-align:center;}
+h1 {margin-top:60px;}
+button {padding:15px 25px; margin:15px; font-size:18px; border:none; border-radius:10px; cursor:pointer;}
+.yes {background:green; color:white;}
+.no {background:red; color:white;}
+.screen {position:fixed; inset:0; display:flex; justify-content:center; align-items:center; flex-direction:column;}
+#callScreen {display:none; text-align:center;}
+.caller-name {font-size:32px; margin-bottom:10px;}
+.calling {font-size:16px; opacity:0.7; animation: blink 1s infinite;}
+@keyframes blink {0%{opacity:1;}50%{opacity:.3;}100%{opacity:1;}}
+.buttons {display:flex; gap:60px; margin-top:60px;}
+.btn {width:80px; height:80px; border-radius:50%; border:none; color:white; font-size:14px; cursor:pointer;}
+.accept {background:#2ecc71;}
+.reject {background:#e74c3c;}
+.signature {position:fixed; bottom:5px; width:100%; text-align:center; font-size:10px; opacity:.6;}
+#questionScreen {margin-top:50px;}
+#result {margin-top:30px;}
+</style>
+</head>
+<body>
+
+<div id="questionScreen">
+<h1>তুই কি বলদ? 🤨</h1>
+<button class="yes" onclick="yesClick()">হ্যাঁ, আমি বলদ</button>
+<button class="no" onclick="noClick()">না, তুই বলদ</button>
+<div id="result"></div>
+</div>
+
+<!-- Fake Call -->
+<div id="callScreen" class="screen">
+<div class="caller-name">Unknown Number</div>
+<div class="calling">Incoming Call…</div>
+<div class="buttons">
+<button class="btn accept" onclick="receiveCall()">Accept</button>
+<button class="btn reject" onclick="rejectCall()">Reject</button>
+</div>
+</div>
+
+<div class="signature">
+Made by Student of City University – ITS ME ARAFAT | Village: Kandi
+</div>
+
+<!-- Audio -->
+<audio id="ringtone" loop src="ringtone.mp3"></audio>
+<audio id="receiveSound" src="receive.mp3"></audio>
+<audio id="rejectSound" src="reject.mp3"></audio>
+
+<script>
+function yesClick(){
+    document.getElementById("result").innerHTML="<h2>যাই হোক, বাঁচা গেলি 😌</h2>";
+}
+
+function noClick(){
+    document.getElementById("questionScreen").style.display="none";
+    document.getElementById("result").innerHTML="<h2>😜 তোমার ভাগ্য এবার ফসকে গেল!</h2>";
+    // Delay 2 sec before fake call
+    setTimeout(startFakeCall,2000);
+}
+
+function startFakeCall(){
+    const callScreen=document.getElementById("callScreen");
+    const ringtone=document.getElementById("ringtone");
+    callScreen.style.display="flex";
+    ringtone.play();
+    if(navigator.vibrate) navigator.vibrate([500,300,500,300,700]);
+}
+
+function receiveCall(){
+    const ringtone=document.getElementById("ringtone");
+    ringtone.pause(); ringtone.currentTime=0;
+    document.getElementById("receiveSound").play();
+    setTimeout(()=>{alert("📞 Call received!\nMade by Arafat – City University"); location.reload();},2000);
+}
+
+function rejectCall(){
+    const ringtone=document.getElementById("ringtone");
+    ringtone.pause(); ringtone.currentTime=0;
+    document.getElementById("rejectSound").play();
+    setTimeout(()=>{alert("❌ Call rejected!\nMade by Arafat – City University"); location.reload();},1500);
+}
+</script>
+
+</body>
+</html>
